@@ -1,3 +1,17 @@
-from order_app.order_processor import OrderError, OrderItem, OrderProcessor, PaymentGateway
+"""Пакет обработки заказов (после модульного рефакторинга)."""
 
-__all__ = ["OrderError", "OrderItem", "OrderProcessor", "PaymentGateway"]
+from order_app.calculator import PriceCalculator
+from order_app.interfaces import DefaultPaymentGateway, PaymentGateway
+from order_app.models import OrderError, OrderItem, OrderResult, PaymentError
+from order_app.service import OrderService
+
+__all__ = [
+    "DefaultPaymentGateway",
+    "OrderError",
+    "OrderItem",
+    "OrderResult",
+    "OrderService",
+    "PaymentError",
+    "PaymentGateway",
+    "PriceCalculator",
+]

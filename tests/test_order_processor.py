@@ -1,15 +1,19 @@
-"""Базовые тесты до рефакторинга и расширения тестового покрытия."""
+"""Базовые тесты после рефакторинга (до расширения покрытия до 100%)."""
 
-from order_app.order_processor import OrderItem, OrderProcessor
+from order_app import DefaultPaymentGateway, OrderItem, OrderService, PriceCalculator
 
 
 def test_simple_order_without_promo() -> None:
-    processor = OrderProcessor()
+    service = OrderService(PriceCalculator(), DefaultPaymentGateway())
     items = [OrderItem(name="Клавиатура", price=2500.0, quantity=2)]
-    assert processor.process_order(items) == 5000.0
+    result = service.checkout(items)
+    assert result.total == 5000.0
+    assert result.paid is True
 
 
 def test_order_with_save10_promo() -> None:
-    processor = OrderProcessor()
+    service = OrderService(PriceCalculator(), DefaultPaymentGateway())
     items = [OrderItem(name="Мышь", price=1000.0, quantity=2)]
-    assert processor.process_order(items, promo_code="SAVE10") == 1800.0
+    result = service.checkout(items, promo_code="SAVE10")
+    assert result.total == 1800.0
+    assert result.paid is True
